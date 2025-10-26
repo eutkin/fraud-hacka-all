@@ -1,0 +1,53 @@
+# .gitlab-ci.yml
+cache:
+  paths:
+    - .m2/repository/ # Кэшируем Maven репозиторий
+  key: "$CI_COMMIT_REF_SLUG-maven" # Ключ кэша зависит от ветки
+  # Этот кэш будет использоваться job'ом build-native
+
+# Указываем базовый образ, содержащий Java (для запуска mvnw)
+image: eclipse-temurin:17-jdk
+
+# Указываем, что нужно установить Docker CLI в образе перед выполнением скриптов
+before_script:
+  # Убедимся, что mvnw исполняемый
+  - chmod +x mvnw
+  # Установка Docker CLI (для тегирования и пуша)
+  - apt-get update && apt-get install -y docker.io
+
+# Определяем stages (этапы) CI/CD
+stages:
+  - build-and-push
+
+# Job для сборки native-image и пуша в registry через mn:docker-native при пуше в main
+build-native-and-push-main:
+  stage: build-and-push
+  # Требуется Docker daemon для mn:docker-native и для пуша
+  services:
+    - docker:24.0.5-dind
+  variables:
+    # Настройки Docker-in-Docker
+    DOCKER_HOST: tcp://docker:2376
+    DOCKER_TLS_VERIFY: 1
+    DOCKER_DRIVER: overlay2
+    DOCKER_TLS_CERTDIR: "/certs"
+    DOCKER_CERT_PATH: "$DOCKER_TLS_CERTDIR/client"
+    # Имя Docker-образа для тега latest
+  before_script:
+  - echo "Installing Docker CLI..."
+  - apt-get update && apt-get install -y docker.io
+  - docker --version
+  - echo "Logging into GitLab Container Registry..."
+  - echo "$CI_REGISTRY_PASSWORD" | docker login -u "$CI_REGISTRY_USER" --password-stdin "$CI_REGISTRY"
+  - chmod +x ./mvnw
+  script:
+    - docker --version
+    # Запускаем Maven Wrapper для сборки native-image и Docker-образа через mn:docker-native
+    # mn:docker-native создаст образ (обычно с тегом <artifactId>:latest)
+    - ./mvnw package spring-boot:build-image-no-fork  -Dmaven.repo.local=.m2/repository
+  after_script:
+    # Логаут из registry (по соображениям безопасности)
+    - docker logout $CI_REGISTRY
+  # Указываем, что этот job должен запускаться при пуше в main
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == "master"

@@ -1,0 +1,176 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-add-system-column-and-data
+      author: eutkin
+      changes:
+        - addColumn:
+            tableName: attribute
+            columns:
+              - column:
+                  name: system
+                  type: boolean
+                  defaultValue: false
+                  constraints:
+                    nullable: false
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "00000000-0000-0000-0000-000000000000" } # Уникальный UUID
+              - column: { name: name, value: "id" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: true }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "131fd362-2768-40b5-8160-2989aa260ed9" } # Уникальный UUID
+              - column: { name: name, value: "transaction_id" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "00000000-0000-0000-0000-000000000001" } # Уникальный UUID
+              - column: { name: name, value: "timestamp" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "80bc5420-c2c2-4d69-91c7-bcd2cb3c0742" } # Уникальный UUID
+              - column: { name: name, value: "transaction_type" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "5152e557-c21c-43f3-b0f3-9d083692c5ea" } # Уникальный UUID
+              - column: { name: name, value: "payment_channel" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "93dce8c5-03f8-49aa-a88d-2c86471b6b48" } # Уникальный UUID
+              - column: { name: name, value: "amount" }
+              - column: { name: type, value: "float" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "0f4c7e2d-8a6c-4a20-a7b3-8e3d4fd6c4f2" } # Уникальный UUID
+              - column: { name: name, value: "sender_account" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: true }
+              - column: { name: attr_group, value: "О клиенте" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "f403592b-7549-4ac9-a438-93f3605c1147" } # Уникальный UUID
+              - column: { name: name, value: "receiver_account" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: true }
+              - column: { name: attr_group, value: "О получателе" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "a12e7d70-8cc3-478f-b86f-b4f7f7146b91" } # Уникальный UUID
+              - column: { name: name, value: "merchant_category" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "103ff18d-38c9-4a15-bcb2-3dd6f5e47ebc" } # Уникальный UUID
+              - column: { name: name, value: "location" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "Об устройстве" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "fd866581-5d9d-4873-b418-1d69fb34c43d" } # Уникальный UUID
+              - column: { name: name, value: "device_used" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "Об устройстве" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "a79dcf78-f71f-4623-94d2-ca6dbc4e41e0" } # Уникальный UUID
+              - column: { name: name, value: "spending_deviation_score" }
+              - column: { name: type, value: "float" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О клиенте" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "26016f1b-6487-4ebf-b2cc-65a66ec8e59c" } # Уникальный UUID
+              - column: { name: name, value: "velocity_score" }
+              - column: { name: type, value: "float" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О клиенте" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "4923e994-481e-446d-ba4a-65dc75ce110c" } # Уникальный UUID
+              - column: { name: name, value: "geo_anomaly_score" }
+              - column: { name: type, value: "float" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "Об устройстве" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "6729a81a-be37-4310-9e89-a3a9ba8942ec" } # Уникальный UUID
+              - column: { name: name, value: "ip_address" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: true }
+              - column: { name: attr_group, value: "Об устройстве" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "01aaa1c2-e3e6-4f17-8f2a-3fbc697db063" } # Уникальный UUID
+              - column: { name: name, value: "device_hash" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: true }
+              - column: { name: attr_group, value: "Об устройстве" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "47dd7fc0-1251-4153-8a3e-317cf641ae5d" } # Уникальный UUID
+              - column: { name: name, value: "time_since_last_transaction" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О клиенте" }
+              - column: { name: system, value: false }
+        - insert:
+            tableName: attribute
+            columns:
+              - column: { name: id, value: "16638141-7529-49e8-a1db-1a08a1e94485" } # Уникальный UUID
+              - column: { name: name, value: "main_rule_id" }
+              - column: { name: type, value: "string" }
+              - column: { name: corr, value: false }
+              - column: { name: attr_group, value: "О транзакции" }
+              - column: { name: system, value: true }

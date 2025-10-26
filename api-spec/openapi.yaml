@@ -1,0 +1,899 @@
+openapi: 3.0.3
+info:
+  title: API админ сервиса
+  description: API сервиса для работы с данными антифрода
+  version: 1.0.0
+servers:
+  - url: /api/v1
+tags:
+  - name: Attribute
+    description: Модуль аттрибутов
+  - name: Correlation
+    description: Модуль корреляций
+  - name: Rule
+    description: Модуль правил
+  - name: Transaction
+    description: Модуль транзакций
+  - name: Notification
+    description: Модуль уведомлений
+paths:
+  /attributes:
+    get:
+      tags: [ Attribute ]
+      summary: Получить список атрибутов
+      operationId: getAttributes
+      parameters:
+        - name: corr
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+          description: Если true, то вернуть только корреляционные атрибуты
+      responses:
+        '200':
+          description: Список атрибутов
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Attribute'
+        '400':
+          description: Bad request
+        '500':
+          description: Internal server error
+
+  /correlations:
+    get:
+      tags: [ Correlation ]
+      summary: Получить список корреляций
+      operationId: getCorrelations
+      responses:
+        '200':
+          description: Список корреляций
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Correlation'
+        '500':
+          description: Internal server error
+    post:
+      tags: [ Correlation ]
+      summary: Создать новую корреляцию
+      operationId: createCorrelation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CorrelationCreate'
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Correlation'
+          description: Correlation created successfully
+        '400':
+          description: Invalid input
+        '500':
+          description: Internal server error
+
+  /correlations/{id}:
+    patch:
+      tags: [ Correlation ]
+      summary: Обновить корреляцию по ID
+      operationId: updateCorrelation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CorrelationUpdate'
+      responses:
+        '200':
+          description: Correlation updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Correlation'
+        '404':
+          description: Correlation not found
+        '500':
+          description: Internal server error
+    delete:
+      tags: [ Correlation ]
+      summary: Удалить корреляцию по ID
+      operationId: deleteCorrelation
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Correlation deleted successfully
+        '404':
+          description: Correlation not found
+        '500':
+          description: Internal server error
+    get:
+      tags: [ Correlation ]
+      summary: Получить корреляцию по ID
+      operationId: getCorrelationById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            description: ID корреляции
+            example: c4c74254-4f76-4ef2-be92-10ce06bbb6e5
+      responses:
+        '200':
+          description: Correlation found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Correlation'
+        '404':
+          description: Correlation not found
+        '500':
+          description: Internal server error
+
+  /correlation_functions:
+    get:
+      tags: [ Correlation ]
+      summary: Получить список доступных функций корреляции
+      operationId: getCorrelationFunctions
+      responses:
+        '200':
+          description: List of correlation functions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CorrelationFunction'
+        '500':
+          description: Internal server error
+
+  /rules:
+    get:
+      tags: [ Rule ]
+      summary: Получить список правил
+      operationId: getRules
+      parameters:
+        - name: active
+          in: query
+          required: false
+          schema:
+            type: boolean
+          description: Если true, то вернуть только активные правила. Если false - только неактивные. Если не указан - все правила.
+      responses:
+        '200':
+          description: List of rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rule'
+        '500':
+          description: Internal server error
+
+    post:
+      tags: [ Rule ]
+      summary: Создать новое правило
+      operationId: createRule
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleCreate'
+      responses:
+        '201':
+          description: Rule created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+        '400':
+          description: Invalid input
+        '500':
+          description: Internal server error
+
+  /rules/active:
+    get:
+      tags: [ Rule ]
+      summary: Получить список активных правил
+      operationId: getActiveRules
+      responses:
+        '200':
+          description: List of active rules
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Rule'
+        '500':
+          description: Internal server error
+
+  /rules/{id}:
+    get:
+      tags: [ Rule ]
+      summary: Получить правило по ID
+      operationId: getRuleById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Rule
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+        '404':
+          description: Rule not found
+        '500':
+          description: Internal server error
+    delete:
+      tags: [ Rule ]
+      summary: Удалить правило по ID
+      operationId: deleteRule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Rule deleted successfully
+        '404':
+          description: Rule not found
+        '500':
+          description: Internal server error
+    patch:
+      tags: [ Rule ]
+      summary: Обновить правило по ID
+      operationId: updateRule
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleUpdate'
+      responses:
+        '200':
+          description: Rule successfully updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+        '400':
+          description: Rule is invalid
+        '404':
+          description: Rule not found
+        '500':
+          description: Internal server error
+
+  /rules/{id}/status:
+    patch:
+      tags: [ Rule ]
+      summary: Включить/выключить правило
+      operationId: updateRuleStatus
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RuleStatusUpdate'
+      responses:
+        '200':
+          description: Rule status updated successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Rule'
+        '404':
+          description: Rule not found
+        '500':
+          description: Internal server error
+
+  /rules/{id}/history:
+    get:
+      tags: [ Rule ]
+      summary: Получить историю изменений правила по ID
+      operationId: getRuleHistory
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: History of rule changes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RuleHistory'
+        '404':
+          description: Rule not found
+        '500':
+          description: Internal server error
+
+  /rules/history/{ruleNumber}:
+    get:
+      tags: [ Rule ]
+      summary: Получить историю изменений правила по номеру
+      operationId: getRuleHistoryByNumber
+      parameters:
+        - name: ruleNumber
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1000
+            maximum: 999999
+      responses:
+        '200':
+          description: History of rule changes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/RuleHistory'
+        '404':
+          description: Rule not found
+        '500':
+          description: Internal server error
+
+  /transactions:
+    get:
+      tags: [ Transaction ]
+      summary: Получить список транзакций
+      operationId: getTransactions
+      responses:
+        '200':
+          description: Список транзакций
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Transaction'
+        '500':
+          description: Internal server error
+
+  /transactions/{id}:
+    get:
+      tags: [ Transaction ]
+      summary: Получить транзакцию по идентификатору
+      operationId: getTransactionById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Транзакция
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '404':
+          description: Транзакция не найдена
+        '500':
+          description: Internal server error
+
+  /notification:
+    get:
+      tags: [ Notification ]
+      summary: Получить шаблоны уведомлений по каналу
+      description: Возвращает список шаблонов для указанного канала отправки
+      operationId: getNotificationTemplates
+      parameters:
+        - name: channel
+          in: query
+          required: false
+          description: Канал отправки уведомлений
+          schema:
+            type: string
+            enum: [ email, telegram ]
+            example: email
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/NotificationTemplate'
+        '400':
+          description: Неверный параметр channel
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+    post:
+      tags: [ Notification ]
+      summary: Создать новый шаблон уведомления
+      description: Создает новый шаблон уведомления для указанного канала
+      operationId: createNotificationTemplate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/NotificationTemplateCreate'
+      responses:
+        '201':
+          description: Шаблон успешно создан
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationTemplate'
+        '400':
+          description: Неверные данные запроса
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+  /notification/{id}:
+    get:
+      tags: [ Notification ]
+      summary: Получить шаблон уведомления по ID
+      description: Возвращает шаблон уведомления по его идентификатору
+      operationId: getNotificationTemplateById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID шаблона уведомления
+          schema:
+            type: string
+            format: uuid
+            example: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        '200':
+          description: Успешный ответ
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationTemplate'
+        '404':
+          description: Шаблон не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+    delete:
+      tags: [ Notification ]
+      summary: Удалить шаблон уведомления по ID
+      description: Удаляет шаблон уведомления по его идентификатору
+      operationId: deleteNotificationTemplateById
+      parameters:
+        - name: id
+          in: path
+          required: true
+          description: UUID шаблона уведомления
+          schema:
+            type: string
+            format: uuid
+            example: "550e8400-e29b-41d4-a716-446655440000"
+      responses:
+        '204':
+          description: Шаблон успешно удален
+        '404':
+          description: Шаблон не найден
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          description: Внутренняя ошибка сервера
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
+components:
+  schemas:
+    Attribute:
+      type: object
+      description: Описание атрибута
+      required: [ id, name, type, corr, group ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          description: Название атрибута
+          example: Время транзакции
+        type:
+          type: string
+          description: Тип атрибута
+          enum: [ string, int, float, bool ]
+        corr:
+          type: boolean
+          description: Если true, то атрибут является корреляционным
+        group:
+          type: string
+          description: Группа атрибутов
+          enum: [ О клиенте, Об устройстве, О карте, О получателе, Остальное ]
+
+    CorrelationBase:
+      type: object
+      description: Описание корреляции
+      required: [ name, calculationFunction, timeWindowSeconds, historyFilter ]
+      properties:
+        name:
+          $ref: '#/components/schemas/CorrelationName'
+        calculationFunction:
+          $ref: '#/components/schemas/CalculationFunction'
+        timeWindowSeconds:
+          $ref: '#/components/schemas/TimeWindowSeconds'
+        historyFilter:
+          $ref: '#/components/schemas/ConditionNode'
+    CorrelationUpdate:
+      allOf:
+        - $ref: '#/components/schemas/CorrelationBase'
+    CorrelationCreate:
+      allOf:
+        - $ref: '#/components/schemas/CorrelationBase'
+        - type: object
+          properties:
+            corrAttribute:
+              $ref: '#/components/schemas/CorrAttribute'
+          required: [ corrAttribute ]
+    Correlation:
+      allOf:
+        - $ref: '#/components/schemas/CorrelationCreate'
+        - type: object
+          description: Описание корреляции
+          required: [ id ]
+          properties:
+            id:
+              $ref: '#/components/schemas/CorrelationId'
+    CorrelationId:
+      type: string
+      format: uuid
+      description: UUID корреляции
+      example: c4c74254-4f76-4ef2-be92-10ce06bbb6e5
+    CorrelationName:
+      type: string
+      description: Название корреляции
+      example: Средняя сумма за день
+    CalculationFunction:
+      type: string
+      description: Функция корреляции
+      enum: [ COUNT, SUM, AVG, MAX, MIN ]
+    CorrAttribute:
+      type: string
+      description: Наименование атрибута, с которым связана корреляция
+      example: Номер счета получателя
+    TimeWindowSeconds:
+      type: integer
+      description: Временное окно в секундах
+      nullable: true
+
+    CorrelationFunction:
+      type: object
+      description: Описание функции корреляции
+      required: [ id, name ]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: UUID функции корреляции
+        name:
+          type: string
+          description: Название функции корреляции
+          enum: [ COUNT, SUM, AVG, MAX, MIN ]
+
+    RuleBase:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 4
+          description: Название правила
+          example: 'Пропуск операций с чеком < 1000 рублей'
+        priority:
+          type: integer
+          minimum: 1
+          maximum: 65000
+          description: Сквозной приоритет правила относительно других
+          example: 10
+        recommended_action:
+          type: string
+          enum: [ ALLOW, DENY, REVIEW ]
+          description: Рекомендованное действие правилом. Разрешить, отклонить, приостановить
+        condition:
+          $ref: '#/components/schemas/ConditionNode'
+        is_active:
+          type: boolean
+          description: Активно ли правило
+          default: true
+      required: [ name, priority, recommended_action, condition ]
+    RuleCreate:
+      allOf:
+        - $ref: '#/components/schemas/RuleBase'
+    RuleUpdate:
+      allOf:
+        - $ref: '#/components/schemas/RuleBase'
+    Rule:
+      allOf:
+        - $ref: '#/components/schemas/RuleBase'
+        - type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+            number:
+              type: integer
+              minimum: 1000
+              maximum: 999999
+              description: Номер правила. Уникальный числовой идентификатор от 4 до 6 цифр
+            created_at:
+              type: string
+              format: date-time
+              description: Дата создания правила
+            updated_at:
+              type: string
+              format: date-time
+              description: Дата последнего обновления правила
+          required: [ id, number, created_at, updated_at ]
+
+    RuleStatusUpdate:
+      type: object
+      required: [ isActive ]
+      properties:
+        isActive:
+          type: boolean
+          description: Активно ли правило
+          example: true
+
+    RuleHistory:
+      type: object
+      required: [ id, rule_id, rule_number, name, priority, recommended_action, is_active, operation_type, changed_at ]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: ID записи истории
+        rule_id:
+          type: string
+          format: uuid
+          description: ID правила
+        rule_number:
+          type: integer
+          description: Номер правила
+        name:
+          type: string
+          description: Название правила на момент изменения
+        priority:
+          type: integer
+          description: Приоритет правила на момент изменения
+        recommended_action:
+          type: string
+          enum: [ ALLOW, DENY, REVIEW ]
+          description: Рекомендованное действие на момент изменения
+        is_active:
+          type: boolean
+          description: Статус активности на момент изменения
+        condition:
+          $ref: '#/components/schemas/ConditionNode'
+        operation_type:
+          type: string
+          enum: [ CREATED, UPDATED, DELETED, ACTIVATED, DEACTIVATED ]
+          description: Тип операции
+        changed_at:
+          type: string
+          format: date-time
+          description: Время изменения
+
+    ConditionElement:
+      oneOf:
+        - $ref: '#/components/schemas/ConditionNode'
+        - $ref: '#/components/schemas/ConditionLeaf'
+      discriminator:
+        propertyName: type
+
+    ConditionNode:
+      type: object
+      required: [ type, id, logic, children ]
+      description: Узел дерева условий
+      properties:
+        type:
+          description: Тип узла
+          type: string
+          enum: [ node ]
+        id:
+          description: ID узла
+          type: string
+          format: uuid
+        logic:
+          description: Логика для узла
+          type: string
+          enum: [ AND, OR ]
+        children:
+          description: Список дочерних узлов
+          type: array
+          items:
+            $ref: '#/components/schemas/ConditionElement'
+
+    ConditionLeaf:
+      type: object
+      description: Лист дерева условий
+      properties:
+        type:
+          type: string
+          description: Тип узла
+          enum: [ leaf ]
+        id:
+          type: string
+          format: uuid
+          description: ID узла
+        leftOperand:
+          type: string
+          description: 'Левый операнд. Должен содержать имя атрибута'
+          example: Сумма транзакции
+        operator:
+          type: string
+          description: Оператор
+          enum: [ ">", "<", "=", "!=", "<=", ">=" ]
+        rightOperand:
+          description: Правый операнд. Содержит литерал
+          type: string
+          example: 1000
+      required: [ type, id, leftOperand, operator, rightOperand ]
+
+    Transaction:
+      type: object
+      required: [ id, timestamp ]
+      properties:
+        id:
+          type: string
+          format: uuid
+        timestamp:
+          type: string
+          format: date-time
+      additionalProperties:
+        oneOf:
+          - type: string
+          - type: number
+          - type: boolean
+
+    NotificationTemplateCreate:
+      type: object
+      required:
+        - channel
+        - recipients
+        - template
+      properties:
+        channel:
+          type: string
+          enum: [ email, telegram ]
+          description: Канал отправки уведомлений
+          example: email
+        recipients:
+          type: array
+          items:
+            type: string
+          description: Список получателей (email адреса или telegram IDs)
+          example: [ "user@example.com", "admin@example.com" ]
+        template:
+          type: string
+          description: Шаблон сообщения с плейсхолдерами в формате {attribute_name}
+          example: "Transaction {transaction_id} from {sender_account} to {receiver_account}"
+
+    NotificationTemplate:
+      type: object
+      required:
+        - id
+        - channel
+        - recipients
+        - template
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Уникальный идентификатор шаблона
+          example: "550e8400-e29b-41d4-a716-446655440000"
+        channel:
+          type: string
+          enum: [ email, telegram ]
+          description: Канал отправки уведомлений
+        recipients:
+          type: array
+          items:
+            type: string
+          description: Список получателей (email адреса или telegram IDs)
+          example: [ "user@example.com", "admin@example.com" ]
+        template:
+          type: string
+          description: Шаблон сообщения с плейсхолдерами
+          example: "Transaction {transaction_id} from {sender_account} to {receiver_account}"
+
+    Error:
+      type: object
+      properties:
+        error:
+          type: string
+          description: Сообщение об ошибке
+          example: "Template not found"
+        code:
+          type: integer
+          description: Код ошибки
+          example: 404
+        details:
+          type: string
+          description: Детали ошибки
+          example: "The requested template does not exist"

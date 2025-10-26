@@ -1,0 +1,511 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2024-01-15T10:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v0.0.0",
+  "resources": [
+    {
+      "_id": "req_attributes_all",
+      "parentId": "fld_attributes",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/attributes",
+      "name": "Получить все атрибуты",
+      "description": "Получить список всех атрибутов",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_attributes_corr",
+      "parentId": "fld_attributes",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/attributes?corr=true",
+      "name": "Получить корреляционные атрибуты",
+      "description": "Получить только корреляционные атрибуты",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_correlations_list",
+      "parentId": "fld_correlations",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/correlations",
+      "name": "Получить все корреляции",
+      "description": "Получить список всех корреляций",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_correlations_create",
+      "parentId": "fld_correlations",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/correlations",
+      "name": "Создать корреляцию",
+      "description": "Создать новую корреляцию",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Средняя сумма за день\",\n  \"calculationFunction\": \"AVG\",\n  \"timeWindowSeconds\": 86400,\n  \"historyFilter\": {\n    \"type\": \"node\",\n    \"id\": \"c4c74254-4f76-4ef2-be92-10ce06bbb6e5\",\n    \"logic\": \"AND\",\n    \"children\": [\n      {\n        \"type\": \"leaf\",\n        \"id\": \"c4c74254-4f76-4ef2-be92-10ce06bbb6e6\",\n        \"leftOperand\": \"Сумма транзакции\",\n        \"operator\": \">\",\n        \"rightOperand\": \"1000\"\n      }\n    ]\n  },\n  \"corrAttribute\": \"Номер счета получателя\"\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_correlations_get",
+      "parentId": "fld_correlations",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/correlations/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Получить корреляцию по ID",
+      "description": "Получить корреляцию по идентификатору",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_correlations_update",
+      "parentId": "fld_correlations",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/correlations/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Обновить корреляцию",
+      "description": "Обновить корреляцию по ID",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Обновленная средняя сумма\",\n  \"calculationFunction\": \"AVG\",\n  \"timeWindowSeconds\": 3600,\n  \"historyFilter\": {\n    \"type\": \"node\",\n    \"id\": \"c4c74254-4f76-4ef2-be92-10ce06bbb6e5\",\n    \"logic\": \"AND\",\n    \"children\": [\n      {\n        \"type\": \"leaf\",\n        \"id\": \"c4c74254-4f76-4ef2-be92-10ce06bbb6e6\",\n        \"leftOperand\": \"Сумма транзакции\",\n        \"operator\": \">\",\n        \"rightOperand\": \"500\"\n      }\n    ]\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_correlations_delete",
+      "parentId": "fld_correlations",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/correlations/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Удалить корреляцию",
+      "description": "Удалить корреляцию по ID",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_correlation_functions",
+      "parentId": "fld_correlations",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/correlation_functions",
+      "name": "Получить функции корреляции",
+      "description": "Получить список доступных функций корреляции",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rules_list",
+      "parentId": "fld_rules",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/rules",
+      "name": "Получить все правила",
+      "description": "Получить список всех правил",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rules_create",
+      "parentId": "fld_rules",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/rules",
+      "name": "Создать правило",
+      "description": "Создать новое правило",
+      "method": "POST",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Пропуск операций с чеком < 1000 рублей\",\n  \"priority\": 10,\n  \"recommended_action\": \"ALLOW\",\n  \"condition\": {\n    \"type\": \"leaf\",\n    \"id\": \"c4c74254-4f76-4ef2-be92-10ce06bbb6e7\",\n    \"leftOperand\": \"Сумма транзакции\",\n    \"operator\": \"<\",\n    \"rightOperand\": \"1000\"\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rules_get",
+      "parentId": "fld_rules",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/rules/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Получить правило по ID",
+      "description": "Получить правило по идентификатору",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rules_update",
+      "parentId": "fld_rules",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/rules/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Обновить правило",
+      "description": "Обновить правило по ID",
+      "method": "PATCH",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Обновленное правило для суммы < 500\",\n  \"priority\": 15,\n  \"recommended_action\": \"REVIEW\",\n  \"condition\": {\n    \"type\": \"leaf\",\n    \"id\": \"c4c74254-4f76-4ef2-be92-10ce06bbb6e7\",\n    \"leftOperand\": \"Сумма транзакции\",\n    \"operator\": \"<\",\n    \"rightOperand\": \"500\"\n  }\n}"
+      },
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_rules_delete",
+      "parentId": "fld_rules",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/rules/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Удалить правило",
+      "description": "Удалить правило по ID",
+      "method": "DELETE",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_transactions_list",
+      "parentId": "fld_transactions",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/transactions",
+      "name": "Получить все транзакции",
+      "description": "Получить список всех транзакций",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "req_transactions_get",
+      "parentId": "fld_transactions",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "url": "{{ base_url }}/transactions/c4c74254-4f76-4ef2-be92-10ce06bbb6e5",
+      "name": "Получить транзакцию по ID",
+      "description": "Получить транзакцию по идентификатору",
+      "method": "GET",
+      "body": {},
+      "parameters": [],
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "metaSortKey": -1705310400000,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global",
+      "_type": "request"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "name": "Base Environment",
+      "data": {
+        "base_url": "/api/v1"
+      },
+      "dataPropertyOrder": {
+        "&": ["base_url"]
+      },
+      "color": null,
+      "isPrivate": false,
+      "metaSortKey": -1705310400000,
+      "_type": "environment"
+    },
+    {
+      "_id": "fld_attributes",
+      "parentId": "wrk_",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "name": "Attribute",
+      "description": "Модуль атрибутов",
+      "environment": {},
+      "metaSortKey": -1705310400000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_correlations",
+      "parentId": "wrk_",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "name": "Correlation",
+      "description": "Модуль корреляций",
+      "environment": {},
+      "metaSortKey": -1705310400000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_rules",
+      "parentId": "wrk_",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "name": "Rule",
+      "description": "Модуль правил",
+      "environment": {},
+      "metaSortKey": -1705310400000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "fld_transactions",
+      "parentId": "wrk_",
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "name": "Transaction",
+      "description": "Модуль транзакций",
+      "environment": {},
+      "metaSortKey": -1705310400000,
+      "_type": "request_group"
+    },
+    {
+      "_id": "wrk_",
+      "parentId": null,
+      "modified": 1705310400000,
+      "created": 1705310400000,
+      "name": "API админ сервиса",
+      "description": "API сервиса для работы с данными антифрода",
+      "scope": "collection",
+      "_type": "workspace"
+    }
+  ]
+}

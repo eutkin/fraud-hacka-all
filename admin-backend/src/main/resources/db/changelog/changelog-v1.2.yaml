@@ -1,0 +1,29 @@
+databaseChangeLog:
+    - changeSet:
+          id: 3
+          author: Alexander Kalyanov
+          changes:
+              - createTable:
+                    tableName: notifications  # или notification - должно совпадать с Entity
+                    columns:
+                        - column:
+                              name: id
+                              type: uuid
+                              constraints:
+                                  primaryKey: true
+                                  nullable: false
+                        - column:
+                              name: channel
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: recipients
+                              type: jsonb
+                              constraints:
+                                  nullable: false
+                        - column:
+                              name: template
+                              type: varchar(255)
+                              constraints:
+                                  nullable: false
