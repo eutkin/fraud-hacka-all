@@ -238,6 +238,29 @@ Python
 1. Proxy → Reports Backend → сохранение шаблона → Kafka (`report-tasks`)
 2. Reports Core ← Kafka → OLAP → формирование отчёта → пользователь
 
+```mermaid
+flowchart LR
+    UI[UI]
+    Proxy[Caddy Proxy]
+    ReportsBackend[Reports Backend]
+    ReportsCore[Reports Core]
+    ReportDB[(Report Template DB)]
+    TransactionWriter[Transaction Writer]
+    OLAP[(OLAP DB)]
+    Kafka[Kafka]
+    Handled[handled-transaction]
+
+    UI --> Proxy
+    Proxy --> ReportsBackend
+    ReportsBackend --> ReportDB
+    ReportsBackend -->|report-tasks| Kafka
+    Kafka --> ReportsCore
+    ReportsCore --> OLAP
+    ReportsCore --> UI
+    Handled --> TransactionWriter
+    TransactionWriter --> OLAP
+```
+
 ---
 
 ### Подсистема ML-правил
@@ -255,11 +278,48 @@ Python
 - Снижение false-positive
 - Интерпретируемость (feature importance)
 
+```mermaid
+
+```
+flowchart LR
+UI[UI]
+Proxy[Caddy Proxy]
+MLBackend[ML Backend]
+MLDB[(ML DB)]
+CachingProxy[Caching Proxy]
+MLCore[ML Core]
+MLWriter[ML Writer]
+Normalizator[Normalizator]
+Kafka[Kafka]
+Transaction[transaction]
+Handled[handled-transaction]
+
+    UI --> Proxy
+    Proxy --> MLBackend
+    MLBackend --> MLDB
+    MLDB --> CachingProxy
+    CachingProxy --> MLCore
+    Transaction --> MLCore
+    MLCore -->|enriched| Handled
+    Handled --> MLWriter
+    MLWriter --> MLDB
+    MLDB --> Normalizator
+    Normalizator -->|percentiles| CachingProxy
 ---
 
 ### Обогащение по истории операций
 
 Подсистема агрегирует историю операций по атрибутам корреляции (номер карты, аккаунты) с временным окном.
+
+Самая тяжелая и сложная подсистема.
+
+Подробно расписывать не буду, но как минимум стоит помнить про влияение очистки старых транзакций на процесс обработки
+новых, а так же что количество транзакций по атрибутам корреляции распределены по принципу Парето:
+20% значений атрибутов корреляции производят 80% всех транзакций.
+
+Например, 20% мерчантов генерируют 80% всех транзакций. Это нужно иметь ввиду при реализации, а так же особенностей
+расчетов через временное окно: граница этого окна рассчитывается от текущего времени транзакции и тут важно, что это
+не время сервера, а время транзакции (timestamp атрибут)
 
 **Особенности**:
 - Время окна рассчитывается от **timestamp транзакции**, а не от системного времени
