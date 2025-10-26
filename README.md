@@ -279,8 +279,6 @@ flowchart LR
 - Интерпретируемость (feature importance)
 
 ```mermaid
-
-```
 flowchart LR
 UI[UI]
 Proxy[Caddy Proxy]
@@ -305,6 +303,8 @@ Handled[handled-transaction]
     MLWriter --> MLDB
     MLDB --> Normalizator
     Normalizator -->|percentiles| CachingProxy
+```
+
 ---
 
 ### Обогащение по истории операций
