@@ -1,0 +1,23 @@
+#Wed Oct 22 20:50:53 UTC 2025
+micronaut:
+  application:
+    name: adapter
+  metrics:
+    enabled: true
+    export:
+      prometheus:
+        descriptions: true
+        enabled: true
+        step: PT1M
+otel:
+  logs:
+    exporter: otlp, logging
+  metrics:
+    exporter: otlp, logging
+  traces:
+    exporter: otlp, logging
+  exclusions:
+    - /health
+  exporter:
+    otlp:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT}

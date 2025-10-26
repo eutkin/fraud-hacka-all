@@ -1,0 +1,44 @@
+micronaut:
+  application:
+    name: transaction-api
+  metrics:
+    enabled: true
+  executors:
+    consumer:
+      type: fixed
+      n-threads: 1
+datasources:
+  default:
+    username: ${JDBC_USER}
+    password: ${JDBC_PASSWORD}
+    url: ${JDBC_URL}
+
+kafka:
+  consumers:
+    default:
+      max.poll.record: 10
+      max.poll.interval.ms: 500
+      enable.auto.commit: false
+income:
+  event:
+    consumer:
+      group_id: ${INCOME_EVENT_CONSUMER_GROUP_ID}
+
+otel:
+  logs:
+    exporter: otlp, logging
+  metrics:
+    exporter: otlp, logging
+  traces:
+    exporter: otlp, logging
+  exclusions:
+    - /health
+  exporter:
+    otlp:
+      endpoint: ${OTEL_EXPORTER_OTLP_ENDPOINT}
+
+liquibase:
+  datasources:
+    default:
+      change-log: db/changelog/db.changelog-master.yaml
+      default-schema: public

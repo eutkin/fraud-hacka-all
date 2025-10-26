@@ -1,0 +1,6 @@
+applicationType: default
+defaultPackage: com.github.eutkin.sakuga
+testFramework: junit
+sourceLanguage: java
+buildTool: maven
+features: [ app-name, control-panel, github-workflow-graal-docker-registry, gitlab-workflow-ci, graalvm, http-client-test, java, java-application, jdbc-hikari, junit, junit-params, junit-platform-suite-engine, kafka, log4j2, management, maven, maven-enforcer-plugin, micrometer, micrometer-annotation, micronaut-aot, micronaut-http-validation, netty-server, openapi, postgres, properties, readme, serialization-jackson, shade, static-resources, testcontainers, tracing-opentelemetry-annotations, tracing-opentelemetry-exporter-jaeger, tracing-opentelemetry-exporter-logging, tracing-opentelemetry-exporter-otlp, tracing-opentelemetry-http, tracing-opentelemetry-jaeger ]
